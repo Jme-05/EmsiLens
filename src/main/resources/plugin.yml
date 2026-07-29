@@ -1,0 +1,19 @@
+name: EmsiLens
+version: '${project.version}'
+main: me.jaime.emsilens.EmsiLensPlugin
+description: Client inspection and launcher verification for Paper
+author: Jaime
+api-version: '26.1'
+softdepend: [floodgate, Geyser-Spigot]
+
+commands:
+  emsilens:
+    description: Inspect clients and manage EmsiLens
+    usage: /emsilens <info|history|mods|compare|list|status|reload|language|help>
+    aliases: [elens]
+    permission: emsilens.admin
+
+permissions:
+  emsilens.admin:
+    description: Grants access to every EmsiLens command and notification
+    default: op

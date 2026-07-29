@@ -1,0 +1,36 @@
+# EmsiLens 0.3.0
+# Client information is self-reported evidence and should never be the sole reason for a ban.
+
+config-version: 3
+
+# Available values: english, spanish.
+language: english
+
+inspection:
+  # Wait for the client brand and mod identifiers to become available.
+  delay-ticks: 60
+  # Safety limit for identifiers received during one connection. Connection history is unlimited.
+  max-mod-identifiers: 128
+  include-minecraft-identifiers: false
+
+verification:
+  # Enables the server side of the EmsiLens companion protocol. secret.key is generated on startup.
+  enabled: true
+  # Keep this false until the companion launcher/mod is installed and tested.
+  required: false
+  challenge-timeout-seconds: 30
+  token-max-lifetime-seconds: 60
+  allowed-clock-skew-seconds: 5
+  enforcement-delay-seconds: 20
+  # Leave blank to use the translated message from the active language file.
+  kick-message: ""
+
+notifications:
+  # Available modes: detailed, compact, silent.
+  console-mode: detailed
+  staff-mode: compact
+  console: true
+  staff: true
+  show-on-join: true
+  show-verification: true
+  show-changes: true
